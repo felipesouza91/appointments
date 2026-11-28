@@ -11,9 +11,9 @@ const Header: React.FC = () => {
           <Link className="sw-signin" href="/signin">
             Sign in
           </Link>
-          <a className="sw-button sw-signup" href="#signup">
+          <Link className="sw-button sw-signup" href="/signup">
             Sign up
-          </a>
+          </Link>
         </div>
       </div>
     </header>

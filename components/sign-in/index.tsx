@@ -2,14 +2,11 @@
 
 import { ArrowRight, CalendarDays, LockKeyhole, Mail } from "lucide-react";
 import Link from "next/link";
-import { useTheme } from "../theme-provider";
 import Header from "./components/header";
 
 export function SignInPage() {
-  const { theme } = useTheme();
-
   return (
-    <div className="slotwise sw-auth-page" data-theme={theme}>
+    <div className="slotwise sw-auth-page">
       <Header />
 
       <main className="sw-auth-main">

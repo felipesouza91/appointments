@@ -12,8 +12,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
-import { useTheme } from "../theme-provider";
-import { ThemeToggle } from "../theme-toggle";
 
 const timeSlots = [
   "9:00 AM",
@@ -49,7 +47,6 @@ export function StoreAppointmentPage({
   storeName: string;
   storeSlug: string;
 }) {
-  const { theme } = useTheme();
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [name, setName] = useState("");
@@ -75,7 +72,7 @@ export function StoreAppointmentPage({
   }
 
   return (
-    <main className="store-booking-page" data-theme={theme}>
+    <main className="store-booking-page">
       <header className="sw-header">
         <div className="sw-container sw-nav">
           <Link className="sw-brand" href="/" aria-label="Slotwise home">
@@ -106,7 +103,6 @@ export function StoreAppointmentPage({
               <Search size={17} aria-hidden="true" />
               <span>Browse services</span>
             </Link>
-            <ThemeToggle />
             <Link className="sw-signin" href="/signin">
               Sign in
             </Link>

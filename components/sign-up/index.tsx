@@ -10,14 +10,10 @@ import {
   UserRound,
 } from "lucide-react";
 import Link from "next/link";
-import { useTheme } from "../theme-provider";
-import { ThemeToggle } from "../theme-toggle";
 
 export function SignUpPage() {
-  const { theme } = useTheme();
-
   return (
-    <div className="slotwise sw-auth-page" data-theme={theme}>
+    <div className="slotwise sw-auth-page">
       <header className="sw-header">
         <div className="sw-container sw-auth-header">
           <Link className="sw-brand" href="/" aria-label="Slotwise home">
@@ -35,7 +31,6 @@ export function SignUpPage() {
               <span className="sw-auth-member-prefix">Already a member? </span>
               Sign in <ArrowRight size={15} aria-hidden="true" />
             </Link>
-            <ThemeToggle />
           </div>
         </div>
       </header>

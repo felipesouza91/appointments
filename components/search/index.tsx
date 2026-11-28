@@ -14,8 +14,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { useTheme } from "../theme-provider";
-import { ThemeToggle } from "../theme-toggle";
 
 const services = [
   {
@@ -62,7 +60,6 @@ function BrowseBrand() {
 }
 
 export function ServiceBrowsePage() {
-  const { theme } = useTheme();
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const visibleServices = useMemo(() => {
@@ -75,7 +72,7 @@ export function ServiceBrowsePage() {
   }, [query]);
 
   return (
-    <div className="slotwise" data-theme={theme}>
+    <div className="slotwise">
       <header className="sw-header">
         <div className="sw-container sw-nav">
           <BrowseBrand />
@@ -97,7 +94,6 @@ export function ServiceBrowsePage() {
             </Link>
           </nav>
           <div className="sw-actions">
-            <ThemeToggle />
             <Link className="sw-signin" href="/signin">
               Sign in
             </Link>

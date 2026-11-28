@@ -8,14 +8,10 @@ import {
   UserRound,
 } from "lucide-react";
 import Link from "next/link";
-import { useTheme } from "../theme-provider";
-import { ThemeToggle } from "../theme-toggle";
 
 export function ManageStoresPage() {
-  const { theme } = useTheme();
-
   return (
-    <div className="slotwise sw-appointments-page" data-theme={theme}>
+    <div className="slotwise sw-appointments-page">
       <header className="sw-header">
         <div className="sw-container sw-auth-header sw-appointments-header">
           <Link className="sw-brand" href="/" aria-label="Slotwise home">
@@ -35,7 +31,6 @@ export function ManageStoresPage() {
             >
               Manage stores
             </Link>
-            <ThemeToggle />
           </nav>
           <div
             className="sw-appointments-user"

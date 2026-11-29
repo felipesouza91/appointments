@@ -240,7 +240,7 @@
 .sw-auth-main {
   width: min(1140px, calc(100% - 48px));
   margin-inline: auto;
-  padding: 56px 0;
+  @apply py-6;
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
@@ -325,7 +325,7 @@
   width: 100%;
   max-width: 440px;
   justify-self: center;
-  padding: clamp(27px, 4vw, 40px);
+  @apply py-4 px-10;
   border: 1px solid var(--sw-line);
   border-radius: 22px;
   background: var(--sw-surface);
@@ -381,8 +381,7 @@
   outline: 0;
   background: transparent;
   color: var(--sw-ink);
-  font: inherit;
-  font-size: 14px;
+  @apply font-normal text-sm;
 }
 .sw-auth-input input::placeholder {
   color: var(--sw-muted);

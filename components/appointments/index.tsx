@@ -3,14 +3,10 @@
 import { ArrowRight, CalendarDays, Check, UserRound } from "lucide-react";
 import Link from "next/link";
 import Footer from "../footer";
-import { useTheme } from "../theme-provider";
-import { ThemeToggle } from "../theme-toggle";
 
 export function AppointmentsPage() {
-  const { theme } = useTheme();
-
   return (
-    <div className="slotwise sw-appointments-page" data-theme={theme}>
+    <div className="slotwise sw-appointments-page">
       <header className="sw-header">
         <div className="sw-container sw-auth-header sw-appointments-header">
           <Link className="sw-brand" href="/" aria-label="Slotwise home">
@@ -30,7 +26,6 @@ export function AppointmentsPage() {
             <Link className="sw-appointments-nav-link" href="/manage-stores">
               Manage stores
             </Link>
-            <ThemeToggle />
           </nav>
           <div
             className="sw-appointments-user"

@@ -1,5 +1,5 @@
 "use client";
-import { signUpAction } from "@/app/actions";
+import { signUpAction } from "@/app/_actions/sign-up";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowRight,
@@ -38,8 +38,18 @@ const SignUpFrom: React.FC = () => {
     resolver: zodResolver(signUpSchema),
   });
 
-  async function handleSignUp(data: SignUpSchemaType) {
-    const result = await signUpAction(data);
+  async function handleSignUp({
+    email,
+    password,
+    phoneNumer,
+    userName,
+  }: SignUpSchemaType) {
+    const result = await signUpAction({
+      email,
+      password,
+      name: userName,
+      phone: phoneNumer,
+    });
     setError(result?.error.detail);
     console.log(result?.error.detail);
   }

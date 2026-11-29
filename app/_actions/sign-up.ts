@@ -2,23 +2,21 @@
 
 import { api } from "@/lib/api";
 import { AxiosError } from "axios";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { SignUpSchemaType } from "./signup/components/signup-form";
 
-export async function signUpAction({
-  userName,
-  phoneNumer,
-  email,
-  password,
-}: SignUpSchemaType) {
+type SignInInput = {
+  name: string;
+  phone: string;
+  email: string;
+  password: string;
+};
+
+export async function signUpAction(data: SignInInput) {
+  const cookie = await cookies();
   let shouldRedirect = false;
   try {
-    const result = await api.post("/auth/register", {
-      name: userName,
-      password,
-      phone: phoneNumer,
-      email,
-    });
+    const result = await api.post("/auth/register", data);
     shouldRedirect = true;
   } catch (error) {
     console.error(typeof error);

@@ -11,8 +11,6 @@ import {
 import Link from "next/link";
 import { useRef, useState } from "react";
 import Footer from "../footer";
-import { useTheme } from "../theme-provider";
-import { ThemeToggle } from "../theme-toggle";
 
 const weekdays = [
   { id: "monday", label: "Monday" },
@@ -40,7 +38,6 @@ export function StoreFormPage({
   initialAppointmentDuration,
 }: StoreFormPageProps) {
   const isEditing = mode === "edit";
-  const { theme } = useTheme();
   const [periods, setPeriods] = useState(() =>
     weekdays.map((day, index) => ({
       id: index + 1,
@@ -76,7 +73,7 @@ export function StoreFormPage({
   }
 
   return (
-    <div className="slotwise sw-appointments-page" data-theme={theme}>
+    <div className="slotwise sw-appointments-page">
       <header className="sw-header">
         <div className="sw-container sw-auth-header sw-appointments-header">
           <Link className="sw-brand" href="/" aria-label="Slotwise home">
@@ -96,7 +93,6 @@ export function StoreFormPage({
             >
               Manage stores
             </Link>
-            <ThemeToggle />
           </nav>
           <div
             className="sw-appointments-user"

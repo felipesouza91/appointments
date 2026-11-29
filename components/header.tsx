@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
@@ -12,11 +12,6 @@ const Header: React.FC = () => {
           </span>
           <span>slotwise</span>
         </Link>
-        <div className="sw-auth-header-actions">
-          <Link className="sw-auth-browse-link" href="/services">
-            Explore services <ArrowRight size={15} />
-          </Link>
-        </div>
       </div>
     </header>
   );

@@ -15,7 +15,7 @@ export async function signInAction(data: SignInInput) {
   let shouldRedirect = false;
   try {
     const response = await api.post("/auth/sign-in", data);
-    cookie.set("app", response.data.accessToken, {
+    cookie.set("auth", response.data.accessToken, {
       httpOnly: true,
       secure: true,
     });

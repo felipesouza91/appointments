@@ -1,6 +1,6 @@
 services:
   api:
-    image: felipedb91/appointment-api:v0.2.0
+    image: felipedb91/appointment-api:v0.2.1
     ports:
       - "3333:3333"
     environment:
@@ -10,9 +10,9 @@ services:
       - COOKIE_SECRET=cb03da2a08d901a1d250
       - COOKIE_EXPIRATION_TIME=3600
       - PORT=3333
-      - ALLOWED_ORIGINS=*
+      - ALLOWED_ORIGINS=http://localhost:3000
     pre_start:
-      - image: felipedb91/appointment-api:v0.2.0
+      - image: felipedb91/appointment-api:v0.2.1
         command: ["bun", "migrate"]
     depends_on:
       - postgres

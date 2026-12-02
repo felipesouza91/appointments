@@ -7,11 +7,11 @@ import { useForm } from "react-hook-form";
 import z from "zod";
 
 const signInFormSchema = z.object({
-  email: z.email(),
-  password: z.string("Password is required").min(8),
+  email: z.email("Email is required"),
+  password: z
+    .string("Password is required")
+    .min(8, "Password must be at least 8 characters long"),
 });
-
-type SignInFormData = z.infer<typeof signInFormSchema>;
 
 const SignInForm: React.FC = () => {
   const {

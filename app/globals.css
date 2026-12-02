@@ -1436,7 +1436,7 @@
 .sw-appointments-main {
   width: min(1120px, calc(100% - 48px));
   margin-inline: auto;
-  padding: 56px 0 72px;
+  padding: 56px 0;
   flex: 1;
 }
 .sw-appointments-heading {

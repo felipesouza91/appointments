@@ -1,17 +1,17 @@
 "use client";
 
-import { loadStores, Store } from "@/lib/store.service";
+import { loadStores, StoreResume } from "@/lib/store.service";
 import { Pencil } from "lucide-react";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 
 const StoreSelect: React.FC = () => {
-  const [stores, setStores] = useState<Store[]>([]);
-  const [selectedStore, setSelectedStore] = useState<Store | undefined>();
+  const [stores, setStores] = useState<StoreResume[]>([]);
+  const [selectedStore, setSelectedStore] = useState<StoreResume | undefined>();
 
   useEffect(() => {
     loadStores().then((data) => setStores(data));
-  });
+  }, []);
 
   return (
     <div className="sw-store-controls">
@@ -23,6 +23,7 @@ const StoreSelect: React.FC = () => {
           name="store"
           defaultValue="studio-luma"
           aria-describedby="store-select-note"
+          value={selectedStore?.id}
           onChange={(data) =>
             setSelectedStore(
               stores.find((store) => store.id === data.target.value),
@@ -31,11 +32,7 @@ const StoreSelect: React.FC = () => {
         >
           <option>Select a store</option>
           {stores.map((store) => (
-            <option
-              key={store.id}
-              value={store.id}
-              selected={store.id === selectedStore?.id}
-            >
+            <option key={store.id} value={store.id}>
               {store.name}
             </option>
           ))}

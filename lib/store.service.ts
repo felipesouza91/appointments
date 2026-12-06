@@ -47,26 +47,12 @@ export const loadStores = async (): Promise<StoreResume[]> => {
     const { data } = await api.get<StoreResume[]>("/store", {
       withCredentials: true,
     });
-    console.log(data);
     return data;
   } catch (error) {
     console.error("Error loading stores:", error);
     throw error;
   }
 };
-
-// export const loadStoreById = async (id: string): Promise<Store> => {
-//   try {
-//     const { data } = await api.get<Store>(`/store/${id}`, {
-//       withCredentials: true,
-//     });
-//     console.log(data);
-//     return data;
-//   } catch (error) {
-//     console.error("Error loading stores:", error);
-//     throw error;
-//   }
-// };
 
 export const createStore = async (data: CreateStoreDTO): Promise<Store> => {
   try {

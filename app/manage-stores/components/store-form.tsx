@@ -1,4 +1,4 @@
-import { createStore } from "@/lib/store.service";
+import { createStore, Store, updateStore } from "@/lib/store.service";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight } from "lucide-react";
 import React from "react";
@@ -15,13 +15,22 @@ const storeFormSchema = z.object({
     .max(120),
   description: z.string().optional(),
   configurations: z.array(
-    z.object({ day: z.string(), startHour: z.string(), endHour: z.string() }),
+    z.object({
+      id: z.string().optional(),
+      day: z.string(),
+      startHour: z.string(),
+      endHour: z.string(),
+    }),
   ),
 });
 
 type TStoreFormSchema = z.infer<typeof storeFormSchema>;
 
-const StoreForm: React.FC = () => {
+type StoreFormProps = {
+  store?: Store;
+};
+
+const StoreForm: React.FC<StoreFormProps> = ({ store }) => {
   const {
     register,
     handleSubmit,
@@ -29,12 +38,16 @@ const StoreForm: React.FC = () => {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(storeFormSchema),
+    defaultValues: store,
   });
 
   async function handleSave(data: TStoreFormSchema) {
-    console.log(data);
     try {
-      const store = await createStore(data);
+      if (store) {
+        const salvedStore = await updateStore(store.id, data);
+      } else {
+        const salvedStore = await createStore(data);
+      }
     } catch (error) {
       console.log("error");
     }
@@ -119,8 +132,12 @@ const StoreForm: React.FC = () => {
       <Controller
         control={control}
         name="configurations"
-        render={({ field: { onChange }, fieldState: { error } }) => (
-          <StoreFormPeriods onChange={onChange} error={error?.message} />
+        render={({ field: { onChange, value }, fieldState: { error } }) => (
+          <StoreFormPeriods
+            onChange={onChange}
+            error={error?.message}
+            value={value}
+          />
         )}
       />
 
@@ -130,7 +147,7 @@ const StoreForm: React.FC = () => {
           type="submit"
           aria-describedby="store-form-note"
         >
-          Create store <ArrowRight size={16} />
+          {store ? "Update" : "Create"} store <ArrowRight size={16} />
         </button>
       </div>
     </form>

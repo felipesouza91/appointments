@@ -13,13 +13,14 @@ export const weekdays = [
 ];
 
 type Period = {
-  id: number;
+  id?: string;
   day: string;
   startHour: string;
   endHour: string;
 };
 
 type StoreFormPeriodsProps = {
+  value?: Period[];
   onChange?: (periods: Period[]) => void;
   error?: string;
 };
@@ -27,12 +28,14 @@ type StoreFormPeriodsProps = {
 const StoreFormPeriods: React.FC<StoreFormPeriodsProps> = ({
   onChange,
   error,
+  value = [],
 }) => {
-  const [periods, setPeriods] = useState<Period[]>([]);
+  const [periods, setPeriods] = useState<Period[]>(value);
+
   const nextPeriodId = useRef(weekdays.length + 1);
 
   function updatePeriod(
-    id: number,
+    id: string,
     field: "day" | "startHour" | "endHour",
     value: string,
   ) {
@@ -47,11 +50,16 @@ const StoreFormPeriods: React.FC<StoreFormPeriodsProps> = ({
     const id = nextPeriodId.current++;
     setPeriods((current) => [
       ...current,
-      { id, day: "monday".toUpperCase(), startHour: "", endHour: "" },
+      {
+        id: String(id),
+        day: "monday".toUpperCase(),
+        startHour: "",
+        endHour: "",
+      },
     ]);
   }
 
-  function removeWorkingPeriod(id: number) {
+  function removeWorkingPeriod(id: string) {
     setPeriods((current) => current.filter((period) => period.id !== id));
   }
 
@@ -111,7 +119,7 @@ const StoreFormPeriods: React.FC<StoreFormPeriodsProps> = ({
                       value={period.day.toUpperCase()}
                       onChange={(event) =>
                         updatePeriod(
-                          period.id,
+                          period.id!,
                           "day",
                           event.target.value.toUpperCase(),
                         )
@@ -137,7 +145,11 @@ const StoreFormPeriods: React.FC<StoreFormPeriodsProps> = ({
                       type="time"
                       value={period.startHour}
                       onChange={(event) =>
-                        updatePeriod(period.id, "startHour", event.target.value)
+                        updatePeriod(
+                          period.id!,
+                          "startHour",
+                          event.target.value,
+                        )
                       }
                     />
                   </td>
@@ -154,7 +166,7 @@ const StoreFormPeriods: React.FC<StoreFormPeriodsProps> = ({
                       type="time"
                       value={period.endHour}
                       onChange={(event) =>
-                        updatePeriod(period.id, "endHour", event.target.value)
+                        updatePeriod(period.id!, "endHour", event.target.value)
                       }
                     />
                   </td>
@@ -163,7 +175,7 @@ const StoreFormPeriods: React.FC<StoreFormPeriodsProps> = ({
                       className="sw-create-remove-period"
                       type="button"
                       aria-label={`Remove ${dayLabel} working period ${index + 1}`}
-                      onClick={() => removeWorkingPeriod(period.id)}
+                      onClick={() => removeWorkingPeriod(period.id!)}
                     >
                       <Trash2 size={15} aria-hidden="true" />
                     </button>

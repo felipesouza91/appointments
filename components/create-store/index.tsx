@@ -1,6 +1,7 @@
 "use client";
 
 import StoreForm from "@/app/manage-stores/components/store-form";
+import { Store } from "@/lib/store.service";
 import { ArrowLeft, Check, UserRound } from "lucide-react";
 import Link from "next/link";
 import Footer from "../footer";
@@ -17,13 +18,10 @@ const weekdays = [
 
 type StoreFormPageProps = {
   mode?: "create" | "edit";
-  initialStoreName?: string;
+  store?: Store;
 };
 
-export function StoreFormPage({
-  mode = "create",
-  initialStoreName = "",
-}: StoreFormPageProps) {
+export function StoreFormPage({ mode = "create", store }: StoreFormPageProps) {
   const isEditing = mode === "edit";
 
   return (
@@ -67,7 +65,7 @@ export function StoreFormPage({
           </p>
         </div>
 
-        <StoreForm />
+        <StoreForm store={store} />
       </main>
 
       <Footer />

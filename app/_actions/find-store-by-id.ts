@@ -1,3 +1,4 @@
+"use server";
 import { api } from "@/lib/api";
 import { Store } from "@/lib/store.service";
 import { cookies } from "next/headers";

@@ -1,4 +1,3 @@
-import { AxiosError } from "axios";
 import { api } from "./api";
 
 export type StorePeriod = {
@@ -56,6 +55,19 @@ export const loadStores = async (): Promise<StoreResume[]> => {
   }
 };
 
+// export const loadStoreById = async (id: string): Promise<Store> => {
+//   try {
+//     const { data } = await api.get<Store>(`/store/${id}`, {
+//       withCredentials: true,
+//     });
+//     console.log(data);
+//     return data;
+//   } catch (error) {
+//     console.error("Error loading stores:", error);
+//     throw error;
+//   }
+// };
+
 export const createStore = async (data: CreateStoreDTO): Promise<Store> => {
   try {
     const { data: result } = await api.post<Store>("/store", data, {
@@ -63,8 +75,20 @@ export const createStore = async (data: CreateStoreDTO): Promise<Store> => {
     });
     return result;
   } catch (error) {
-    console.log((error as AxiosError).response?.data);
-    console.error("Error creating store:", error);
+    throw error;
+  }
+};
+
+export const updateStore = async (
+  id: string,
+  data: CreateStoreDTO,
+): Promise<Store> => {
+  try {
+    const { data: result } = await api.put<Store>(`/store/${id}`, data, {
+      withCredentials: true,
+    });
+    return result;
+  } catch (error) {
     throw error;
   }
 };

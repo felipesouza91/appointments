@@ -2241,6 +2241,11 @@
   gap: 8px;
   margin-top: 14px;
 }
+
+.sb-time-option:disabled {
+  @apply cursor-not-allowed;
+}
+
 .sb-time-option {
   min-height: 43px;
   display: flex;

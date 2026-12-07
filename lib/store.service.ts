@@ -28,6 +28,23 @@ export type Store = {
   configurations: StorePeriod[];
 };
 
+export type Period = {
+  date: Date;
+  available: boolean;
+};
+
+export type StoreWithPeriods = {
+  id: string;
+  name: string;
+  description?: string;
+  address: string;
+  scheduleDuration: number;
+  createdAt: Date;
+  updatedAt: Date;
+  slug: string;
+  periods: Period[];
+};
+
 export type PeriodCreateStoreDTO = {
   day: string;
   startHour: string;

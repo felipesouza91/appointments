@@ -1,8 +1,18 @@
+import { UTCDate } from "@date-fns/utc";
+import { formatISO } from "date-fns";
 import { api } from "./api";
+import { Period } from "./store.service";
 
 export type AppointmentStoreResume = {
   id: string;
   name: string;
+};
+
+export type CreateAppoinmentInput = {
+  clientName: string;
+  clientPhone: string;
+  scheduledAt: Date;
+  storeId: string;
 };
 
 export type Appointment = {
@@ -36,6 +46,46 @@ export async function loadAppointments({
       scheduledAt: new Date(appointment.scheduledAt),
       createdAt: new Date(appointment.createdAt),
     }));
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function findAppointmentsPeriods({
+  date,
+  storeId,
+}: LoadAppointmentsQuery): Promise<Period[]> {
+  try {
+    const { data } = await api.get<Period[]>(`/store/${storeId}/periods`, {
+      withCredentials: true,
+      params: {
+        date,
+      },
+    });
+    return data.map((period) => ({
+      ...period,
+      date: new Date(period.date),
+    }));
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function createAppointment(
+  data: CreateAppoinmentInput,
+): Promise<void> {
+  try {
+    const utcDate = formatISO(new UTCDate(data.scheduledAt));
+    const response = await api.post(
+      "/appointments",
+      {
+        ...data,
+        scheduledAt: utcDate,
+      },
+      {
+        withCredentials: true,
+      },
+    );
   } catch (error) {
     throw error;
   }

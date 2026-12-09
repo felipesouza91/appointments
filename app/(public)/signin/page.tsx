@@ -1,5 +1,3 @@
-import Footer from "@/components/footer";
-import Header from "@/components/header";
 import { CalendarDays } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -13,9 +11,7 @@ export const metadata: Metadata = {
 
 export default function SignInRoute() {
   return (
-    <div className="slotwise sw-auth-page">
-      <Header />
-
+    <div className="slotwise flex flex-col flex-1">
       <main className="sw-auth-main">
         <section className="sw-auth-story" aria-labelledby="auth-story-title">
           <span className="sw-auth-eyebrow">
@@ -53,7 +49,6 @@ export default function SignInRoute() {
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   );
 }

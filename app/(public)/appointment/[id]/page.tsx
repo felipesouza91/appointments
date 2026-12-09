@@ -11,8 +11,8 @@ const AppointmentResumePage: React.FC<AppointmentResumePageProps> = async ({
   const { id } = await params;
 
   return (
-    <main className="store-booking-page ">
-      <div className="sb-container sb-main">
+    <main className="store-booking-page flex flex-1 flex-col">
+      <div className="sb-container sb-main flex-1 mt-15">
         <div className="sb-layout">
           <section
             className="sb-form-card"

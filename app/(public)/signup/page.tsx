@@ -1,5 +1,3 @@
-import Footer from "@/components/footer";
-import { ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SignUpFrom from "./components/signup-form";
@@ -12,27 +10,7 @@ export const metadata: Metadata = {
 
 export default function SignUpPage() {
   return (
-    <div className="slotwise sw-auth-page">
-      <header className="sw-header">
-        <div className="sw-container sw-auth-header">
-          <Link className="sw-brand" href="/" aria-label="Slotwise home">
-            <span className="sw-brand-mark">
-              <Check size={19} strokeWidth={2.6} />
-            </span>
-            <span>slotwise</span>
-          </Link>
-          <div className="sw-auth-header-actions">
-            <Link
-              className="sw-auth-browse-link sw-auth-signin-link"
-              href="/signin"
-              aria-label="Already a member? Sign in"
-            >
-              <span className="sw-auth-member-prefix">Already a member? </span>
-              Sign in <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="slotwise flex flex-col flex-1">
       <main className="sw-auth-main">
         <section className="sw-auth-story" aria-labelledby="signup-story-title">
           <span className="sw-auth-eyebrow">
@@ -56,7 +34,6 @@ export default function SignUpPage() {
           </p>
         </section>
       </main>
-      <Footer />
     </div>
   );
 }

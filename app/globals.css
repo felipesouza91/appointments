@@ -172,7 +172,6 @@
   --sw-green-soft: #eaf3ed;
   --sw-lime: #c4f06a;
   --sw-shadow: 0 20px 60px rgba(30, 55, 40, 0.09);
-  min-height: 100vh;
   overflow: hidden;
   background: var(--sw-bg);
   color: var(--sw-ink);
@@ -2004,7 +2003,6 @@
   --sw-green-soft: var(--sb-green-soft);
   --sw-lime: var(--sb-lime);
   --sw-shadow: 0 20px 60px rgba(30, 55, 40, 0.09);
-  min-height: 100vh;
   background: var(--sb-bg);
   color: var(--sb-ink);
   transition:

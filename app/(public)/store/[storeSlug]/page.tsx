@@ -1,6 +1,7 @@
 import { findStoreBySlug } from "@/app/_actions/find-store-by-slug";
-import { StoreAppointmentPage } from "@/app/store/[storeSlug]/components/store-appointments";
+
 import type { Metadata } from "next";
+import { StoreAppointmentPage } from "./components/store-appointments";
 
 type StorePageProps = {
   params: Promise<{ storeSlug: string }>;

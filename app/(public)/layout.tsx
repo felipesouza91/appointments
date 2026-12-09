@@ -7,7 +7,7 @@ import React, { PropsWithChildren } from "react";
 const PublicLayout: React.FC<PropsWithChildren> = ({ children }) => {
   return (
     <div className="slotwise sw-auth-page">
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col ">
         <Header />
         {children}
         <Footer />

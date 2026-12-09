@@ -1,7 +1,16 @@
 import { UTCDate } from "@date-fns/utc";
+import { AxiosError } from "axios";
 import { formatISO } from "date-fns";
 import { api } from "./api";
 import { Period } from "./store.service";
+
+export type AppointmentResponse = {
+  id: string;
+  scheduledAt: Date;
+  createdAt: Date;
+  clientName: string;
+  clientPhone: string;
+};
 
 export type AppointmentStoreResume = {
   id: string;
@@ -73,10 +82,10 @@ export async function findAppointmentsPeriods({
 
 export async function createAppointment(
   data: CreateAppoinmentInput,
-): Promise<void> {
+): Promise<AppointmentResponse> {
   try {
     const utcDate = formatISO(new UTCDate(data.scheduledAt));
-    const response = await api.post(
+    const response = await api.post<AppointmentResponse>(
       "/appointments",
       {
         ...data,
@@ -86,7 +95,11 @@ export async function createAppointment(
         withCredentials: true,
       },
     );
+    return response.data;
   } catch (error) {
-    throw error;
+    if (error instanceof AxiosError) {
+      throw new Error(error.response?.data?.detail || "Unknown error");
+    }
+    throw new Error("Internal server error, try again later!");
   }
 }

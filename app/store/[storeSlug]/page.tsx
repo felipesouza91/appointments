@@ -1,5 +1,5 @@
 import { findStoreBySlug } from "@/app/_actions/find-store-by-slug";
-import { StoreAppointmentPage } from "@/components/store-appointments";
+import { StoreAppointmentPage } from "@/app/store/[storeSlug]/components/store-appointments";
 import type { Metadata } from "next";
 
 type StorePageProps = {

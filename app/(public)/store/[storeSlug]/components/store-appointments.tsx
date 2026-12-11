@@ -1,33 +1,6 @@
 import { StoreWithPeriods } from "@/lib/store.service";
 import ScheduleForm from "./schedule-form";
 
-const timeSlots = [
-  "9:00 AM",
-  "10:30 AM",
-  "12:00 PM",
-  "1:30 PM",
-  "3:00 PM",
-  "4:30 PM",
-];
-
-function todayAsDateValue() {
-  const today = new Date();
-  const localDate = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60_000,
-  );
-  return localDate.toISOString().slice(0, 10);
-}
-
-function formatDate(dateValue: string) {
-  if (!dateValue) return "";
-  const [year, month, day] = dateValue.split("-").map(Number);
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  }).format(new Date(year, month - 1, day));
-}
-
 export function StoreAppointmentPage({ store }: { store: StoreWithPeriods }) {
   return (
     <main className="store-booking-page flex flex-1 flex-col">

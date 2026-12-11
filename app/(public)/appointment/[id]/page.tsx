@@ -1,3 +1,5 @@
+import { loadAppointmentById } from "@/app/_actions/find-appointment-by-id";
+import { format } from "date-fns";
 import { CalendarDays, Check, MapPin } from "lucide-react";
 import React from "react";
 
@@ -9,6 +11,20 @@ const AppointmentResumePage: React.FC<AppointmentResumePageProps> = async ({
   params,
 }) => {
   const { id } = await params;
+
+  const loadData = async () => {
+    try {
+      return await loadAppointmentById(id);
+    } catch (error) {
+      console.log("error ");
+    }
+  };
+
+  const data = await loadData();
+
+  if (!data) {
+    return <p>Error</p>;
+  }
 
   return (
     <main className="store-booking-page flex flex-1 flex-col">
@@ -22,12 +38,13 @@ const AppointmentResumePage: React.FC<AppointmentResumePageProps> = async ({
               <span className="sb-success-icon">
                 <Check size={25} />
               </span>
-              <span className="sb-eyebrow">Demo complete</span>
-              <h2>Thanks, {"name"}.</h2>
+              <span className="sb-eyebrow">Scheduled complete</span>
+              <h2>Thanks, {data.clientName}.</h2>
               <p>
-                Your example appointment at <strong>{"storeName"}</strong> is
-                set for <strong>{"formatDate(date)"}</strong> at{" "}
-                <strong>{"time"}</strong>.
+                Your example appointment at <strong>{data.store.name}</strong>{" "}
+                is set for{" "}
+                <strong>{format(data.scheduledAt!, "dd/MM/yyyy")}</strong> at{" "}
+                <strong>{format(data.scheduledAt!, "HH:mm")}</strong>.
               </p>
             </div>
           </section>
@@ -37,35 +54,27 @@ const AppointmentResumePage: React.FC<AppointmentResumePageProps> = async ({
               <span className="sb-store-art-mark">
                 <CalendarDays size={30} />
               </span>
-              <span className="sb-store-status">
-                <span /> Example schedule
-              </span>
             </div>
             <div className="sb-store-copy">
               <span className="sb-eyebrow">Your service provider</span>
-              <h2>{"storeName"}</h2>
+              <h2>{data.store.name}</h2>
               <p className="sb-location">
-                <MapPin size={15} /> Local service provider
+                <MapPin size={15} /> {data.store.address}
               </p>
               <div className="sb-store-divider" />
               <div className="sb-summary-row">
-                <span>Service</span>
-                <strong>Haircut &amp; styling</strong>
-              </div>
-              <div className="sb-summary-row">
                 <span>Duration</span>
-                <strong>45 minutes</strong>
+                <strong>{data.store.scheduleDuration} minutes</strong>
               </div>
-              <div className="sb-summary-row">
-                <span>Starting at</span>
-                <strong>$48</strong>
-              </div>
+
               {true && (
                 <div className="sb-selected-summary">
                   <CalendarDays size={16} />
                   <span>
-                    {"formatDate(date)"}
-                    {true ? ` · ${"time"}` : " · Pick a time next"}
+                    {format(data.scheduledAt!, "dd/MM/yyyy")}
+                    {true
+                      ? ` · ${format(data.scheduledAt!, "HH:mm")}`
+                      : " · Pick a time next"}
                   </span>
                 </div>
               )}

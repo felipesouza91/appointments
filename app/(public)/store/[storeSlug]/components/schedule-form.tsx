@@ -1,5 +1,6 @@
 "use client";
 import {
+  AppointmentResponse,
   createAppointment,
   findAppointmentsPeriods,
 } from "@/lib/appointments.service";
@@ -36,7 +37,6 @@ const ScheduleForm: React.FC<ScheduleFormProps> = ({
   periods: startPeriods,
 }) => {
   const [error, setError] = useState<string | undefined>();
-
   const [periods, setPeriods] = useState<Period[]>(startPeriods);
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const {
@@ -60,15 +60,21 @@ const ScheduleForm: React.FC<ScheduleFormProps> = ({
   }, [selectedDate]);
 
   async function handleSave(data: CreateForm) {
+    let shouldRedirect = false;
+    let result: AppointmentResponse | undefined = undefined;
     try {
-      const result = await createAppointment(data);
-      redirect(`/appointment/${result.id}`);
+      result = await createAppointment(data);
+      shouldRedirect = true;
     } catch (error) {
       let message = "Internal server error, try again later!";
       if (error instanceof Error) {
         message = error.message;
       }
       setError(message);
+      shouldRedirect = false;
+    }
+    if (shouldRedirect && result) {
+      redirect(`/appointment/${result.id}`);
     }
   }
 

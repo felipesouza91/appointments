@@ -26,7 +26,7 @@ export async function signInAction(data: SignInInput) {
       console.log(error.cause);
       return {
         success: false,
-        error: error.response?.data,
+        error: error.response?.data?.detail || error.message,
       };
     }
     return {

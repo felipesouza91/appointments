@@ -23,7 +23,7 @@ export async function signUpAction(data: SignInInput) {
     if (error instanceof AxiosError) {
       return {
         success: false,
-        error: error.response?.data,
+        error: error.response?.data.detail,
       };
     }
     return {

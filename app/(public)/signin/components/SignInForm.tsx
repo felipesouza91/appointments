@@ -1,8 +1,13 @@
 "use client";
 import { signInAction } from "@/app/_actions/sign-in";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, LockKeyhole, Mail } from "lucide-react";
-import React from "react";
+import {
+  ArrowRight,
+  CircleExclamationPoint,
+  LockKeyhole,
+  Mail,
+} from "lucide-react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import z from "zod";
 
@@ -13,7 +18,11 @@ const signInFormSchema = z.object({
     .min(8, "Password must be at least 8 characters long"),
 });
 
+type SignInFormSchema = z.infer<typeof signInFormSchema>;
+
 const SignInForm: React.FC = () => {
+  const [error, setError] = useState<string | undefined>();
+
   const {
     register,
     handleSubmit,
@@ -22,16 +31,29 @@ const SignInForm: React.FC = () => {
     resolver: zodResolver(signInFormSchema),
   });
 
+  async function handleLogin(data: SignInFormSchema) {
+    const result = await signInAction(data);
+    if (result && result.error) {
+      setError(result.error);
+    }
+  }
+
   return (
     <form
       className="flex flex-col gap-4.5"
-      onSubmit={handleSubmit(signInAction)}
+      onSubmit={handleSubmit(handleLogin)}
     >
       <div
         className="sw-auth-fields"
         role="group"
         aria-describedby="signin-note"
       >
+        {error && (
+          <div className="flex flex-row gap-3 items-center p-3 bg-red-300 font-bold rounded-lg">
+            <CircleExclamationPoint className="text-red-800" />
+            <span className=" text-red-800">{error}</span>
+          </div>
+        )}
         <label className="sw-auth-field">
           <div className="flex flex-row gap-2 items-center justify-between">
             <span>Email</span>

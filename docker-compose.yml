@@ -1,0 +1,32 @@
+services:
+  api:
+    image: felipedb91/appointment-api:v0.6.0
+    ports:
+      - "3333:3333"
+    environment:
+      - DATABASE_URL=postgresql://docker:docker@postgres:5432/appointment_api
+      - TOKEN_SECRET=01a1d250-e763-7031-81da-cb03da2a08d901a1d250-fc7c-7824-8511-63067390900f
+      - TOKEN_EXPIRATION_TIME=3600
+      - COOKIE_SECRET=cb03da2a08d901a1d250
+      - COOKIE_EXPIRATION_TIME=3600
+      - PORT=3333
+      - ALLOWED_ORIGINS=http://localhost:3000
+    pre_start:
+      - image: felipedb91/appointment-api:v0.6.0
+        command: ["bun", "migrate"]
+    depends_on:
+      - postgres
+
+  postgres:
+    image: bitnami/postgresql:latest
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=docker
+      - POSTGRES_PASSWORD=docker
+      - POSTGRES_DB=appointment_api
+    volumes:
+      - postgres_data:/bitnami/postgresql
+
+volumes:
+  postgres_data:

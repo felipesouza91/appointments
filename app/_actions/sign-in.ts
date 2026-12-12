@@ -18,7 +18,6 @@ export async function signInAction(data: SignInInput) {
     cookie.set("auth", response.data.accessToken, {
       httpOnly: true,
       secure: true,
-      domain: process.env.NEXT_PUBLIC_API_URL,
     });
     shouldRedirect = true;
   } catch (error) {

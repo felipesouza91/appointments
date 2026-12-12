@@ -71,17 +71,6 @@ export const loadStores = async (): Promise<StoreResume[]> => {
   }
 };
 
-export const createStore = async (data: CreateStoreDTO): Promise<Store> => {
-  try {
-    const { data: result } = await api.post<Store>("/store", data, {
-      withCredentials: true,
-    });
-    return result;
-  } catch (error) {
-    throw error;
-  }
-};
-
 export const updateStore = async (
   id: string,
   data: CreateStoreDTO,

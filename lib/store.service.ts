@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import { api } from "./api";
 
 export type StorePeriod = {
@@ -62,12 +61,7 @@ export type CreateStoreDTO = {
 
 export const loadStores = async (): Promise<StoreResume[]> => {
   try {
-    const cookieStore = await cookies();
-    const auth = cookieStore.get("auth")?.value;
     const { data } = await api.get<StoreResume[]>("/store", {
-      headers: {
-        Authorization: `Bearer ${auth}`,
-      },
       withCredentials: true,
     });
     return data;
@@ -77,32 +71,12 @@ export const loadStores = async (): Promise<StoreResume[]> => {
   }
 };
 
-export const createStore = async (data: CreateStoreDTO): Promise<Store> => {
-  try {
-    const cookieStore = await cookies();
-    const auth = cookieStore.get("auth")?.value;
-    const { data: result } = await api.post<Store>("/store", data, {
-      headers: {
-        Authorization: `Bearer ${auth}`,
-      },
-    });
-    return result;
-  } catch (error) {
-    throw error;
-  }
-};
-
 export const updateStore = async (
   id: string,
   data: CreateStoreDTO,
 ): Promise<Store> => {
   try {
-    const cookieStore = await cookies();
-    const auth = cookieStore.get("auth")?.value;
     const { data: result } = await api.put<Store>(`/store/${id}`, data, {
-      headers: {
-        Authorization: `Bearer ${auth}`,
-      },
       withCredentials: true,
     });
     return result;

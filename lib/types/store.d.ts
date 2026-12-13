@@ -1,5 +1,3 @@
-import { api } from "./api";
-
 export type StorePeriod = {
   id: string;
   day: string;
@@ -57,30 +55,4 @@ export type CreateStoreDTO = {
   address: string;
   scheduleDuration: number;
   configurations: PeriodCreateStoreDTO[];
-};
-
-export const loadStores = async (): Promise<StoreResume[]> => {
-  try {
-    const { data } = await api.get<StoreResume[]>("/store", {
-      withCredentials: true,
-    });
-    return data;
-  } catch (error) {
-    console.error("Error loading stores:", error);
-    throw error;
-  }
-};
-
-export const updateStore = async (
-  id: string,
-  data: CreateStoreDTO,
-): Promise<Store> => {
-  try {
-    const { data: result } = await api.put<Store>(`/store/${id}`, data, {
-      withCredentials: true,
-    });
-    return result;
-  } catch (error) {
-    throw error;
-  }
 };

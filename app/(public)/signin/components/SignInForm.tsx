@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowRight,
   CircleExclamationPoint,
+  LoaderIcon,
   LockKeyhole,
   Mail,
 } from "lucide-react";
@@ -26,7 +27,7 @@ const SignInForm: React.FC = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(signInFormSchema),
   });
@@ -95,8 +96,10 @@ const SignInForm: React.FC = () => {
         className="sw-button sw-auth-submit"
         type="submit"
         aria-describedby="signin-note"
+        disabled={isSubmitting}
       >
-        Sign in <ArrowRight size={16} />
+        Sign in{" "}
+        {isSubmitting ? <LoaderIcon size={17} /> : <ArrowRight size={16} />}
       </button>
     </form>
   );

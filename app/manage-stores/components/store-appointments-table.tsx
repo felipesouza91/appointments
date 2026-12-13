@@ -1,4 +1,5 @@
-import { Appointment, loadAppointments } from "@/lib/appointments.service";
+import { loadAppointments } from "@/lib/appointments.service";
+import { Appointment } from "@/lib/types/appointment";
 import { format } from "date-fns";
 import { CalendarDays } from "lucide-react";
 import React, { useEffect, useState } from "react";

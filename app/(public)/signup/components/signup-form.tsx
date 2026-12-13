@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowRight,
   CircleExclamationPoint,
+  LoaderIcon,
   LockKeyhole,
   Mail,
   Phone,
@@ -33,7 +34,7 @@ const SignUpFrom: React.FC = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(signUpSchema),
   });
@@ -164,8 +165,10 @@ const SignUpFrom: React.FC = () => {
         className="sw-button sw-auth-submit mt-4"
         type="submit"
         aria-describedby="signup-note"
+        disabled={isSubmitting}
       >
-        Create account <ArrowRight size={16} />
+        Create account{" "}
+        {isSubmitting ? <LoaderIcon size={17} /> : <ArrowRight size={16} />}
       </button>
     </form>
   );

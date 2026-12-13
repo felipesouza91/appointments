@@ -1,6 +1,7 @@
 "use client";
 
-import { loadStores, StoreResume } from "@/lib/store.service";
+import { loadStores } from "@/app/_actions/load-store";
+import { StoreResume } from "@/lib/types/store";
 import { Pencil } from "lucide-react";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";

@@ -33,6 +33,7 @@ const SignInForm: React.FC = () => {
   });
 
   async function handleLogin(data: SignInFormSchema) {
+    setError(undefined);
     const result = await signInAction(data);
     if (result && result.error) {
       setError(result.error);

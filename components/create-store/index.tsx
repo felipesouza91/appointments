@@ -1,7 +1,7 @@
 "use client";
 
 import StoreForm from "@/app/manage-stores/components/store-form";
-import { Store } from "@/lib/store.service";
+import { Store } from "@/lib/types/store";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 

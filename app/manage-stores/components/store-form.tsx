@@ -1,9 +1,13 @@
 import { createStore } from "@/app/_actions/create-store";
-import { Store, updateStore } from "@/lib/store.service";
+import { updateStore } from "@/app/_actions/update-store";
+import { ErrorResponse } from "@/lib/error-response";
+import { Store } from "@/lib/types/store";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, LoaderIcon } from "lucide-react";
+import { redirect } from "next/navigation";
 import React from "react";
 import { Controller, useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import z from "zod";
 import StoreFormPeriods from "./store-form-periods";
 
@@ -36,21 +40,24 @@ const StoreForm: React.FC<StoreFormProps> = ({ store }) => {
     register,
     handleSubmit,
     control,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(storeFormSchema),
     defaultValues: store,
   });
 
   async function handleSave(data: TStoreFormSchema) {
-    try {
-      if (store) {
-        const salvedStore = await updateStore(store.id, data);
-      } else {
-        const salvedStore = await createStore(data);
-      }
-    } catch (error) {
-      console.log("error");
+    let savedStore;
+    if (store) {
+      savedStore = await updateStore(store.id, data);
+    } else {
+      savedStore = await createStore(data);
+    }
+
+    if (store instanceof ErrorResponse) {
+      toast(store.error, { type: "error" });
+    } else {
+      redirect("/manage-stores");
     }
   }
 
@@ -147,8 +154,10 @@ const StoreForm: React.FC<StoreFormProps> = ({ store }) => {
           className="sw-button sw-create-store-submit"
           type="submit"
           aria-describedby="store-form-note"
+          disabled={isSubmitting}
         >
-          {store ? "Update" : "Create"} store <ArrowRight size={16} />
+          {store ? "Update" : "Create"} store
+          {isSubmitting ? <LoaderIcon size={17} /> : <ArrowRight size={16} />}
         </button>
       </div>
     </form>

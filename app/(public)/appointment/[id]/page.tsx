@@ -1,4 +1,5 @@
 import { loadAppointmentById } from "@/app/_actions/find-appointment-by-id";
+import { ErrorPage } from "@/components/error-component";
 import { format } from "date-fns";
 import { CalendarDays, Check, MapPin } from "lucide-react";
 import React from "react";
@@ -12,18 +13,10 @@ const AppointmentResumePage: React.FC<AppointmentResumePageProps> = async ({
 }) => {
   const { id } = await params;
 
-  const loadData = async () => {
-    try {
-      return await loadAppointmentById(id);
-    } catch (error) {
-      console.log("error ");
-    }
-  };
-
-  const data = await loadData();
+  const data = await loadAppointmentById(id);
 
   if (!data) {
-    return <p>Error</p>;
+    return <ErrorPage kind="not-found" />;
   }
 
   return (

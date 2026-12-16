@@ -21,7 +21,6 @@ export async function signInAction(data: SignInInput) {
     });
     shouldRedirect = true;
   } catch (error) {
-    console.log(error);
     if (error instanceof AxiosError) {
       if (error.code === "ETIMEDOUT") {
         return {
@@ -29,8 +28,7 @@ export async function signInAction(data: SignInInput) {
           error: "Request timed out",
         };
       }
-
-      if (error.status && error.status > 400 && error.status < 599) {
+      if (error.status && error.status >= 400 && error.status <= 599) {
         return {
           success: false,
           error: error.response?.data?.detail || error.message,

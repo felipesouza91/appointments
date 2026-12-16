@@ -1,5 +1,6 @@
 "use server";
 import { api } from "@/lib/api";
+import { AxiosError } from "axios";
 
 export type GetAppointmentStoreResponse = {
   id: string;
@@ -19,13 +20,23 @@ export type GetAppointmentByIdResponse = {
 
 export const loadAppointmentById = async (
   id: string,
-): Promise<GetAppointmentByIdResponse> => {
+): Promise<GetAppointmentByIdResponse | null> => {
   try {
     const { data } = await api.get<GetAppointmentByIdResponse>(
       `/appointments/${id}`,
     );
     return data;
   } catch (error) {
-    throw error;
+    console.log(error);
+    if (error instanceof AxiosError) {
+      if (error.code === "ETIMEDOUT") {
+        throw new Error("Request timed out");
+      }
+      if (error.status && error.status === 404) {
+        return null;
+      }
+      throw new Error("Unknown error, try again later.");
+    }
+    throw new Error("Internal server error");
   }
 };

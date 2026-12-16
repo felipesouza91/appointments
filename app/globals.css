@@ -565,7 +565,7 @@
     transform 0.2s,
     opacity 0.2s;
 }
-.sw-button:hover {
+.sw-button:enabled:hover {
   transform: translateY(-1px);
   opacity: 0.92;
 }

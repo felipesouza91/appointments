@@ -1,15 +1,10 @@
 "use client";
 import { signInAction } from "@/app/_actions/sign-in";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  ArrowRight,
-  CircleExclamationPoint,
-  LoaderIcon,
-  LockKeyhole,
-  Mail,
-} from "lucide-react";
-import React, { useState } from "react";
+import { ArrowRight, LoaderIcon, LockKeyhole, Mail } from "lucide-react";
+import React from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import z from "zod";
 
 const signInFormSchema = z.object({
@@ -22,8 +17,6 @@ const signInFormSchema = z.object({
 type SignInFormSchema = z.infer<typeof signInFormSchema>;
 
 const SignInForm: React.FC = () => {
-  const [error, setError] = useState<string | undefined>();
-
   const {
     register,
     handleSubmit,
@@ -33,10 +26,9 @@ const SignInForm: React.FC = () => {
   });
 
   async function handleLogin(data: SignInFormSchema) {
-    setError(undefined);
     const result = await signInAction(data);
     if (result && result.error) {
-      setError(result.error);
+      toast(result.error, { type: "error" });
     }
   }
 
@@ -50,12 +42,6 @@ const SignInForm: React.FC = () => {
         role="group"
         aria-describedby="signin-note"
       >
-        {error && (
-          <div className="flex flex-row gap-3 items-center p-3 bg-red-300 font-bold rounded-lg">
-            <CircleExclamationPoint className="text-red-800" />
-            <span className=" text-red-800">{error}</span>
-          </div>
-        )}
         <label className="sw-auth-field">
           <div className="flex flex-row gap-2 items-center justify-between">
             <span>Email</span>

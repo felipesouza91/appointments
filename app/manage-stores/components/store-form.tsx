@@ -1,11 +1,13 @@
 import { createStore } from "@/app/_actions/create-store";
 import { updateStore } from "@/app/_actions/update-store";
+import { ErrorResponse } from "@/lib/error-response";
 import { Store } from "@/lib/types/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, LoaderIcon } from "lucide-react";
 import { redirect } from "next/navigation";
 import React from "react";
 import { Controller, useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import z from "zod";
 import StoreFormPeriods from "./store-form-periods";
 
@@ -45,18 +47,16 @@ const StoreForm: React.FC<StoreFormProps> = ({ store }) => {
   });
 
   async function handleSave(data: TStoreFormSchema) {
-    let shouldRedirect = false;
-    try {
-      if (store) {
-        const salvedStore = await updateStore(store.id, data);
-      } else {
-        const salvedStore = await createStore(data);
-      }
-      shouldRedirect = true;
-    } catch (error) {
-      console.log("error");
+    let savedStore;
+    if (store) {
+      savedStore = await updateStore(store.id, data);
+    } else {
+      savedStore = await createStore(data);
     }
-    if (shouldRedirect) {
+
+    if (store instanceof ErrorResponse) {
+      toast(store.error, { type: "error" });
+    } else {
       redirect("/manage-stores");
     }
   }

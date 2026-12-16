@@ -25,6 +25,9 @@ services:
       - POSTGRES_USER=docker
       - POSTGRES_PASSWORD=docker
       - POSTGRES_DB=appointment_api
+      - TZ=UTC
+      - PGTZ=UTC
+
     volumes:
       - postgres_data:/bitnami/postgresql
 

@@ -1,4 +1,4 @@
-import { StoreWithPeriods } from "@/lib/store.service";
+import { StoreWithPeriods } from "@/lib/types/store";
 import ScheduleForm from "./schedule-form";
 
 export function StoreAppointmentPage({ store }: { store: StoreWithPeriods }) {

@@ -1,10 +1,13 @@
 "use client";
 
-import { loadStores, StoreResume } from "@/lib/store.service";
+import { loadStores } from "@/app/_actions/load-store";
+import { ErrorResponse } from "@/lib/error-response";
+import { StoreResume } from "@/lib/types/store";
 import { Pencil } from "lucide-react";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import DatePicker from "react-datepicker";
+import { toast } from "react-toastify";
 import StoreAppointmentTable from "./store-appointments-table";
 
 const StoreAppointment: React.FC = () => {
@@ -13,7 +16,13 @@ const StoreAppointment: React.FC = () => {
   const [stores, setStores] = useState<StoreResume[]>([]);
 
   useEffect(() => {
-    loadStores().then((data) => setStores(data));
+    loadStores().then((data) => {
+      if (data instanceof ErrorResponse) {
+        toast.error(data.error);
+      } else {
+        setStores(data);
+      }
+    });
   }, []);
 
   return (

@@ -21,12 +21,23 @@ export async function signInAction(data: SignInInput) {
     });
     shouldRedirect = true;
   } catch (error) {
-    console.log(error);
     if (error instanceof AxiosError) {
-      console.log(error.cause);
+      if (error.code === "ETIMEDOUT") {
+        return {
+          success: false,
+          error: "Request timed out",
+        };
+      }
+      if (error.status && error.status >= 400 && error.status <= 599) {
+        return {
+          success: false,
+          error: error.response?.data?.detail || error.message,
+        };
+      }
+
       return {
         success: false,
-        error: error.response?.data?.detail || error.message,
+        error: "Unknown error, try again later.",
       };
     }
     return {

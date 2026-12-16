@@ -1,7 +1,8 @@
 "use server";
 
 import { api } from "@/lib/api";
-import { StoreWithPeriods } from "@/lib/store.service";
+import { StoreWithPeriods } from "@/lib/types/store";
+import { AxiosError } from "axios";
 
 export async function findStoreBySlug(
   slug: string,
@@ -16,7 +17,16 @@ export async function findStoreBySlug(
       })),
     };
   } catch (error) {
-    console.error("Error finding store by slug:", error);
-    return null;
+    console.log(error);
+    if (error instanceof AxiosError) {
+      if (error.code === "ETIMEDOUT") {
+        throw new Error("Request timed out");
+      }
+      if (error.status && error.status === 404) {
+        return null;
+      }
+      throw new Error("Unknown error, try again later.");
+    }
+    throw new Error("Internal server error");
   }
 }

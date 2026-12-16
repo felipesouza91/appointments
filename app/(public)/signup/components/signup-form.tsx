@@ -3,14 +3,15 @@ import { signUpAction } from "@/app/_actions/sign-up";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowRight,
-  CircleExclamationPoint,
+  LoaderIcon,
   LockKeyhole,
   Mail,
   Phone,
   UserRound,
 } from "lucide-react";
-import React, { useState } from "react";
+import React from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import z from "zod";
 
 const signUpSchema = z
@@ -29,11 +30,10 @@ const signUpSchema = z
 export type SignUpSchemaType = z.infer<typeof signUpSchema>;
 
 const SignUpFrom: React.FC = () => {
-  const [error, setError] = useState<string | undefined>();
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(signUpSchema),
   });
@@ -50,8 +50,9 @@ const SignUpFrom: React.FC = () => {
       name: userName,
       phone: phoneNumer,
     });
-    setError(result?.error.detail);
-    console.log(result?.error.detail);
+    if (result && result.error) {
+      toast(result.error, { type: "error" });
+    }
   }
 
   return (
@@ -61,12 +62,6 @@ const SignUpFrom: React.FC = () => {
       aria-describedby="signup-note"
       onSubmit={handleSubmit(handleSignUp)}
     >
-      {error && (
-        <div className="flex flex-row gap-3 items-center p-3 bg-red-300 font-bold rounded-lg">
-          <CircleExclamationPoint className="text-red-800" />
-          <span className=" text-red-800">{error}</span>
-        </div>
-      )}
       <div className="flex flex-row"></div>
       <label className="sw-auth-field">
         <div className="flex flex-row gap-2 items-center justify-between">
@@ -164,8 +159,10 @@ const SignUpFrom: React.FC = () => {
         className="sw-button sw-auth-submit mt-4"
         type="submit"
         aria-describedby="signup-note"
+        disabled={isSubmitting}
       >
-        Create account <ArrowRight size={16} />
+        Create account{" "}
+        {isSubmitting ? <LoaderIcon size={17} /> : <ArrowRight size={16} />}
       </button>
     </form>
   );

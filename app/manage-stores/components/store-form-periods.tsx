@@ -1,7 +1,6 @@
 import { Plus, Trash2 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 
-// import { Container } from './styles';
 export const weekdays = [
   { id: "monday", label: "Monday" },
   { id: "tuesday", label: "Tuesday" },

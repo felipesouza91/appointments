@@ -1,10 +1,10 @@
 "use client";
 import {
-  AppointmentResponse,
   createAppointment,
   findAppointmentsPeriods,
 } from "@/lib/appointments.service";
-import { Period } from "@/lib/store.service";
+import { AppointmentResponse } from "@/lib/types/appointment";
+import { Period } from "@/lib/types/store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
 import {
@@ -12,6 +12,7 @@ import {
   CalendarDays,
   CircleExclamationPoint,
   Clock3,
+  LoaderIcon,
 } from "lucide-react";
 import { redirect } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -43,7 +44,7 @@ const ScheduleForm: React.FC<ScheduleFormProps> = ({
     register,
     handleSubmit,
     control,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     watch,
   } = useForm({
     resolver: zodResolver(formSchema),
@@ -161,7 +162,6 @@ const ScheduleForm: React.FC<ScheduleFormProps> = ({
           <span className="sb-step-number">3</span>
           <div>
             <h2 id="contact-heading">Your contact details</h2>
-            <p>We&apos;ll use these for this demo confirmation.</p>
           </div>
         </div>
         <div className="sb-input-grid">
@@ -195,8 +195,13 @@ const ScheduleForm: React.FC<ScheduleFormProps> = ({
             />
           </label>
         </div>
-        <button className="sb-submit-button" type="submit">
-          Create Appointment <ArrowRight size={17} />
+        <button
+          className="sb-submit-button"
+          type="submit"
+          disabled={isSubmitting}
+        >
+          Create Appointment{" "}
+          {isSubmitting ? <LoaderIcon size={17} /> : <ArrowRight size={17} />}
         </button>
       </section>
     </form>
